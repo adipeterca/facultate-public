@@ -377,7 +377,8 @@ if [ $# -ne 0 ]; then
     done
 else
     verificare_cli_3
-    verificare_sigusr1
+    verificare_sigusr1_1
+    verificare_sigusr1_2
 
     read -p "Ai implementat SIGINT sau SIGTERM pentru manager? (SIGINT/SIGTERM) " answer
     if [[ $answer = "SIGINT" ]]; then
