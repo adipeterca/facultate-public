@@ -168,9 +168,9 @@ function verificare_sigusr1_1 {
     rm -f data/inventory.db
     rm /tmp/pid_file_sigusr1_1
 
-    echo -e "[ INFO ] Rulez $CYAN ./tools/fileops.sh run -- fileops_manager --root $small_dir_path --workers 5 --simulate-work-ms 200 $RESET" 
+    echo -e "[ INFO ] Rulez $CYAN ./tools/fileops.sh run -- fileops_manager --root $small_dir_path --workers 1 --simulate-work-ms 200 $RESET" 
     echo -e "         Ruleaza acum, in alt terminal, $YELLOW ./control-script.sh verificare_sigusr1_1 $RESET"
-    ./tools/fileops.sh run -- fileops_manager --root $small_dir_path --workers 5 --simulate-work-ms 200 --pid-file /tmp/pid_file_sigusr1_1
+    ./tools/fileops.sh run -- fileops_manager --root $small_dir_path --workers 1 --simulate-work-ms 200 --pid-file /tmp/pid_file_sigusr1_1
 
     let max_score+=1
     read -p "[ 1 PUNCT ] Punctaj acordat? (y/n) " answer
@@ -196,9 +196,9 @@ function verificare_sigusr1_2 {
     rm -f data/inventory.db
     rm /tmp/pid_file_sigusr1_2
 
-    echo -e "[ INFO ] Rulez $CYAN ./tools/fileops.sh run -- fileops_manager --root $big_dir_path --workers 7 --pid-file /tmp/pid_file_sigusr1_2 $RESET" 
+    echo -e "[ INFO ] Rulez $CYAN ./tools/fileops.sh run -- fileops_manager --root $big_dir_path --workers 1 --pid-file /tmp/pid_file_sigusr1_2 $RESET" 
     echo -e "         Ruleaza acum, in alt terminal, $YELLOW ./control-script.sh verificare_sigusr1_2 $RESET"
-    ./tools/fileops.sh run -- fileops_manager --root $big_dir_path --workers 7 --pid-file /tmp/pid_file_sigusr1_2
+    ./tools/fileops.sh run -- fileops_manager --root $big_dir_path --workers 1 --pid-file /tmp/pid_file_sigusr1_2
 
 
     let max_score+=1
@@ -382,11 +382,9 @@ else
 
     read -p "Ai implementat SIGINT sau SIGTERM pentru manager? (SIGINT/SIGTERM) " answer
     if [[ $answer = "SIGINT" ]]; then
-        verificare_sigint_1
-        verificare_sigint_2
+        verificare_sigint
     elif [[ $answer = "SIGTERM" ]]; then
-        verificare_sigterm_1
-        verificare_sigterm_2
+        verificare_sigterm
     else
         echo -e "$YELLOW Nu am inteles ce ai implementat. Trec peste. $RESET"
     fi
